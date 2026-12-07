@@ -4,32 +4,3 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-body {
-  @apply bg-rose-cream text-rose-wine;
-}
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: rgba(175, 63, 103, 0.1);
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(175, 63, 103, 0.4);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(175, 63, 103, 0.6);
-}
-::selection {
-  background-color: rgba(175, 63, 103, 0.25);
-  color: #3f1f2d;
-}
-
-::-moz-selection {
-  background-color: rgba(175, 63, 103, 0.25);
-  color: #3f1f2d;
-}
