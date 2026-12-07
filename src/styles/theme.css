@@ -1,75 +1,134 @@
+/* Paleta: papel de carta, tinta vinho e um rosa queimado.
+   Valores em RGB para permitir transparência no Tailwind (ex.: bg-wine/10). */
 :root {
-  --rose-cream: #fff8f5;
-  --rose-blush: #f9dfe7;
-  --rose-soft: #efb5c8;
-  --rose-main: #c46a8a;
-  --wine-main: #6d2f45;
-  --wine-dark: #3f1f2d;
-  --card-bg: rgba(255, 255, 255, 0.72);
-  --card-border: rgba(196, 106, 138, 0.22);
-  --shadow-soft: 0 10px 28px rgba(109, 47, 69, 0.14);
-  --shadow-strong: 0 18px 50px rgba(109, 47, 69, 0.2);
+  --paper: 250 245 239;
+  --paper-2: 243 232 225;
+  --ink: 43 17 24;
+  --ink-soft: 107 70 80;
+  --wine: 122 31 53;
+  --rose: 176 64 94;
+  --blush: 236 201 207;
+  --shadow-photo: 0 1px 2px rgb(43 17 24 / 0.08), 0 18px 40px -18px rgb(43 17 24 / 0.35);
+  --header-h: 64px;
+  color-scheme: light;
 }
 
 .dark {
-  --rose-cream: #150f13;
-  --rose-blush: #281821;
-  --rose-soft: #8a4f66;
-  --rose-main: #d88aa6;
-  --wine-main: #f5dfe8;
-  --wine-dark: #fff3f8;
-  --card-bg: rgba(34, 20, 29, 0.68);
-  --card-border: rgba(216, 138, 166, 0.28);
-  --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.32);
-  --shadow-strong: 0 18px 50px rgba(0, 0, 0, 0.42);
+  --paper: 20 11 14;
+  --paper-2: 32 18 23;
+  --ink: 246 233 234;
+  --ink-soft: 201 169 176;
+  --wine: 236 166 182;
+  --rose: 226 128 151;
+  --blush: 74 37 48;
+  --shadow-photo: 0 1px 2px rgb(0 0 0 / 0.4), 0 18px 40px -18px rgb(0 0 0 / 0.8);
+  color-scheme: dark;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-html,
-body,
-#root {
-  min-height: 100%;
-}
-
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 12px);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: radial-gradient(circle at top, var(--rose-blush), var(--rose-cream) 48%, var(--rose-cream));
-  color: var(--wine-main);
+  min-height: 100dvh;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  background-color: rgb(var(--paper));
+  color: rgb(var(--ink));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
-.font-romantic {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+/* Textura sutil de papel */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.2 0 0 0 0 0.25 0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
-.glass-romantic {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  box-shadow: var(--shadow-soft);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+#root {
+  position: relative;
+  z-index: 1;
 }
 
-.section-title {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  color: var(--wine-dark);
-  letter-spacing: 0.01em;
+.font-display {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
 }
 
-.focus-ring {
-  outline: none;
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(var(--rose));
 }
 
-.focus-ring:focus-visible {
-  box-shadow: 0 0 0 3px rgba(196, 106, 138, 0.28), 0 0 0 6px rgba(255, 255, 255, 0.45);
+.photo-frame {
+  box-shadow: var(--shadow-photo);
+}
+
+.hairline {
+  border-color: rgb(var(--wine) / 0.14);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Foco visível e consistente para teclado */
+:focus-visible {
+  outline: 2px solid rgb(var(--rose));
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  background: rgb(var(--wine));
+  color: rgb(var(--paper));
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+::selection {
+  background-color: rgb(var(--rose) / 0.22);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--paper));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--wine) / 0.25);
+  border-radius: 999px;
+  border: 3px solid rgb(var(--paper));
 }
