@@ -1,13 +1,16 @@
 import { useEffect, useState } from "react";
+import { natal } from "../data/natal";
 
-const KEY = "meu-amor:tema";
+// No Natal o tema escuro (verde-pinheiro) é o padrão, com preferência salva à parte.
+const KEY = natal ? "meu-amor:tema-natal" : "meu-amor:tema";
 
 export default function useTheme() {
   const [dark, setDark] = useState(() => {
     try {
-      return localStorage.getItem(KEY) === "escuro";
+      const salvo = localStorage.getItem(KEY);
+      return salvo ? salvo === "escuro" : natal;
     } catch {
-      return false;
+      return natal;
     }
   });
 
