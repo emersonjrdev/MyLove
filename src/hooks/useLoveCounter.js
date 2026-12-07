@@ -1,14 +1,14 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 function diffParts(startDate) {
-  const now = new Date();
-  const ms = Math.max(0, now.getTime() - startDate.getTime());
+  const ms = Math.max(0, Date.now() - startDate.getTime());
   const totalSeconds = Math.floor(ms / 1000);
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-  return { days, hours, minutes, seconds };
+  return {
+    days: Math.floor(totalSeconds / 86400),
+    hours: Math.floor((totalSeconds % 86400) / 3600),
+    minutes: Math.floor((totalSeconds % 3600) / 60),
+    seconds: totalSeconds % 60,
+  };
 }
 
 export default function useLoveCounter(startDate) {
@@ -16,17 +16,12 @@ export default function useLoveCounter(startDate) {
 
   useEffect(() => {
     setCounter(diffParts(startDate));
-    const timer = setInterval(() => {
-      setCounter(diffParts(startDate));
-    }, 1000);
+    const timer = setInterval(() => setCounter(diffParts(startDate)), 1000);
     return () => clearInterval(timer);
   }, [startDate]);
 
-  const text = useMemo(
-    () =>
-      `${counter.days} dias, ${counter.hours} horas, ${counter.minutes} minutos e ${counter.seconds} segundos`,
-    [counter]
-  );
+  const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+  const text = `${plural(counter.days, "dia", "dias")}, ${plural(counter.hours, "hora", "horas")}, ${plural(counter.minutes, "minuto", "minutos")} e ${plural(counter.seconds, "segundo", "segundos")}`;
 
   return { ...counter, text };
 }
