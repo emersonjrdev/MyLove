@@ -132,3 +132,41 @@ body::before {
   border-radius: 999px;
   border: 3px solid rgb(var(--paper));
 }
+
+/* ===== Tema de Natal (classe .natal no <html>) =====
+   Verde-pinheiro, vermelho natalino e dourado. */
+.natal {
+  --paper: 250 246 238;
+  --paper-2: 241 233 219;
+  --ink: 24 41 32;
+  --ink-soft: 78 96 84;
+  --wine: 166 28 40;
+  --rose: 168 122 38;
+  --blush: 214 232 220;
+}
+
+.dark.natal {
+  --paper: 11 27 21;
+  --paper-2: 19 41 32;
+  --ink: 246 241 230;
+  --ink-soft: 190 206 194;
+  --wine: 236 88 92;
+  --rose: 226 188 108;
+  --blush: 28 70 52;
+}
+
+.natal body::before {
+  opacity: 0.25;
+}
+
+/* Faixa decorativa de festão no topo da página */
+.natal .festao {
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgb(var(--wine)) 0 18px,
+    rgb(var(--rose)) 18px 26px,
+    rgb(34 110 70) 26px 44px,
+    rgb(var(--rose)) 44px 52px
+  );
+}

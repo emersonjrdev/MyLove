@@ -82,3 +82,29 @@
     transform: none;
   }
 }
+
+/* Neve do tema de Natal */
+@keyframes cair {
+  from { transform: translate3d(0, -10vh, 0); }
+  to { transform: translate3d(var(--drift, 0px), 110vh, 0); }
+}
+
+.snowflake {
+  position: absolute;
+  top: 0;
+  border-radius: 999px;
+  background: rgb(176 196 206);
+  filter: blur(0.3px);
+  animation-name: cair;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.dark .snowflake {
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+}
