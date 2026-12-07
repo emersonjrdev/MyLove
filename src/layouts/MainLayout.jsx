@@ -1,10 +1,17 @@
-import BackgroundEffects from "../components/BackgroundEffects";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 
-export default function MainLayout({ children, parallaxOffset }) {
+export default function MainLayout({ children, dark, onToggleTheme, music, days }) {
   return (
-    <div className="relative min-h-screen overflow-hidden px-4 py-6 sm:px-6 sm:py-10">
-      <BackgroundEffects parallaxOffset={parallaxOffset} />
-      <main className="relative z-10 mx-auto w-full max-w-6xl">{children}</main>
-    </div>
+    <>
+      <a href="#conteudo" className="skip-link">
+        Pular para o conteúdo
+      </a>
+      <Header dark={dark} onToggleTheme={onToggleTheme} music={music} />
+      <main id="conteudo" tabIndex={-1} className="overflow-x-clip outline-none">
+        {children}
+      </main>
+      <Footer days={days} />
+    </>
   );
 }
