@@ -1,115 +1,72 @@
-# Site Romântico Interativo (React + Vite + Tailwind)
+# Para meu amor ❤️
 
-Site dedicado para sua namorada, com visual romântico moderno, microinterações suaves, galeria com lightbox e foco em acessibilidade.
+Site romântico feito com carinho: contador do tempo juntos, carta, motivos, linha do tempo,
+nossa música, galeria de fotos (com upload pelo próprio site) e surpresas.
+
+**No ar:** https://meu-amor-md.vercel.app/
 
 ## Stack
 
-- React 18
-- Vite 5
-- Tailwind CSS
-- Framer Motion
-- Lucide React
+- React 18 + Vite 5
+- Tailwind CSS (cores em variáveis CSS, com tema claro e escuro)
+- Framer Motion (abertura, transições e lightbox)
+- Lucide React (ícones)
+- Vercel Functions + Vercel Blob (upload de fotos)
 
 ## Como rodar
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:5173
+npm run build    # build de produção em dist/
 ```
 
-Abra `http://localhost:5173`.
+> As rotas `/api` só funcionam na Vercel (ou com `vercel dev`). No `npm run dev`, a galeria mostra só as fotos fixas.
 
-## Build de produção
+## Onde editar o conteúdo
 
-```bash
-npm run build
-npm run preview
+| O quê | Arquivo |
+| --- | --- |
+| Nome, data de início, poema, autor, motivos, música, fotos fixas | `src/data/site.js` |
+| Mensagens do botão surpresa | `src/data/messages.js` |
+| Linha do tempo | `src/data/timeline.js` |
+| Cores (claro e escuro) | `src/styles/theme.css` |
+
+As fotos fixas ficam otimizadas em `public/fotos/` (`nos-N.webp` e a miniatura `nos-N-p.webp`).
+
+## Upload de fotos pelo site
+
+O botão **Adicionar fotos** (na galeria) pede a senha do álbum e envia as fotos direto para o **Vercel Blob**.
+As fotos são reduzidas no próprio celular antes do envio e aparecem para todo mundo na galeria.
+Enquanto você estiver conectado, aparece uma lixeira nas fotos enviadas para apagá-las.
+
+Para funcionar, o projeto na Vercel precisa de:
+
+1. **Storage → Blob** criado (acesso público) e conectado ao projeto. Isso cria a variável `BLOB_READ_WRITE_TOKEN` sozinho.
+2. A variável de ambiente **`SENHA_UPLOAD`** com a senha que você quiser (Settings → Environment Variables).
+3. Um novo deploy depois de criar as variáveis.
+
+As funções ficam em `api/`: `auth.js` (confere a senha), `fotos.js` (lista e apaga) e `upload.js` (autoriza o envio).
+
+## Estrutura
+
 ```
-
-## Estrutura principal
-
-```txt
+api/                 funções da Vercel (upload, lista, exclusão)
+public/fotos/        fotos otimizadas (WebP)
 src/
-  components/
-    ui/
-      Button.jsx
-      Card.jsx
-      Modal.jsx
-    BackgroundEffects.jsx
-    Gallery.jsx
-    Lightbox.jsx
-    SurpriseModal.jsx
-    Timeline.jsx
-  data/
-    messages.js
-    timeline.js
-  hooks/
-    useInViewReveal.js
-    useLoveCounter.js
-  layouts/
-    MainLayout.jsx
-  styles/
-    theme.css
-    animations.css
-  App.jsx
+  components/        Intro, Header, Hero, PhotoCarousel, Letter, Reasons, Timeline,
+                     MusicSection, Gallery, Lightbox, Moments, SurpriseModal, UploadPanel, Footer
+  components/ui/     Button, Modal, SectionTitle, Card
+  data/              conteúdo do site
+  hooks/             contador, música, tema, fotos enviadas, revelação na rolagem
+  layouts/           MainLayout (cabeçalho + rodapé)
+  styles/            tema e animações
 ```
 
-## Personalização rápida
+## Acessibilidade e desempenho
 
-### Conteúdo principal
-
-Edite em `src/App.jsx`:
-
-- `nome`
-- `mensagem`
-- `autor`
-- `dataInicioNamoro`
-- `videoPath`
-- `fotosPadrao`
-- `motivos`
-
-### Mensagens da Surpresa
-
-Edite `src/data/messages.js`.
-
-### Linha do tempo
-
-Edite `src/data/timeline.js`.
-
-### Cores e tema
-
-Edite variáveis CSS em `src/styles/theme.css`:
-
-- `--rose-cream`
-- `--rose-blush`
-- `--rose-soft`
-- `--rose-main`
-- `--wine-main`
-- `--wine-dark`
-
-## Galeria de fotos (sem localStorage)
-
-- Clique no botão de configurações no topo.
-- Use **Adicionar fotos da galeria**.
-- As fotos entram no carrossel e na galeria.
-- As fotos ficam somente em memória da sessão atual (regra sem `localStorage`).
-
-## Recursos implementados
-
-- Tema romântico com modo escuro opcional
-- Contador em tempo real (dias, horas, minutos e segundos)
-- Modal surpresa com mensagens carinhosas + corações flutuando
-- Linha do tempo com cartões
-- Galeria com lightbox e navegação por teclado
-- Microinterações: curtir, tooltip e confete leve
-- Scroll reveal com `IntersectionObserver`
-- Parallax suave no topo
-
-## Acessibilidade e performance
-
-- Estados de foco visíveis (`focus-visible`)
-- Modal com `Esc`, foco preso e `aria-*`
-- Contraste revisado para textos e botões
-- Suporte a `prefers-reduced-motion`
-- Fontes Google com `preconnect` e pesos reduzidos
-- Sem bibliotecas pesadas extras
+- Navegação por teclado, foco visível, link "Pular para o conteúdo" e janelas com foco preso (Esc fecha)
+- Respeita `prefers-reduced-motion`
+- Música carregada só quando alguém dá play (áudio de 3,4 MB em vez do vídeo de 13 MB); o clipe abre sob demanda
+- Fotos em WebP com miniaturas e `loading="lazy"`; painel de upload carregado só quando aberto
+- Metadados para compartilhamento (Open Graph) com imagem de prévia
