@@ -49,7 +49,7 @@ export default function Hero({ counter, photos, onOpenPhoto, started }) {
           className="font-display mt-4 text-[3.4rem] font-light italic leading-[0.95] text-ink sm:text-7xl lg:text-[5.5rem]"
           {...anim(0.2)}
         >
-          Para <span className="block whitespace-nowrap text-wine sm:inline">meu amor</span>
+          Para <span className="block whitespace-nowrap text-wine sm:inline">minha pequena</span>
         </motion.h1>
 
         <motion.div className="mt-10" {...anim(0.35)}>

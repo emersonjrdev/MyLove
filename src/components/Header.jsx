@@ -39,7 +39,7 @@ export default function Header({ dark, onToggleTheme, music }) {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <a href="#inicio" className="group flex min-h-[44px] items-center gap-2 text-wine" onClick={() => setMenuOpen(false)}>
           <Heart size={16} fill="currentColor" className="transition-transform duration-500 group-hover:scale-110" aria-hidden="true" />
-          <span className="font-display text-lg italic">Para meu amor</span>
+          <span className="font-display text-lg italic">Para minha pequena</span>
         </a>
 
         <nav aria-label="Seções" className="hidden lg:block">

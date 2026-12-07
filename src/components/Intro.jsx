@@ -52,7 +52,7 @@ export default function Intro({ open, onOpen }) {
             </motion.span>
             <p className="eyebrow">{natal ? "Uma carta de Natal para você 🎄" : "Uma carta para você"}</p>
             <p id="intro-title" className="font-display mt-4 text-5xl font-light italic leading-none text-ink sm:text-6xl">
-              Para meu amor
+              Para minha pequena
             </p>
             <p className="mt-5 text-ink-soft">
               Feito com muito amor, para a nossa história
