@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Heart, Music2, VolumeX } from "lucide-react";
 import Button from "./ui/Button";
 import { dataInicioTexto } from "../data/site";
+import { natal } from "../data/natal";
 
 // Abertura em forma de carta. O toque em "abrir" também libera a música no celular.
 export default function Intro({ open, onOpen }) {
@@ -49,7 +50,7 @@ export default function Intro({ open, onOpen }) {
             >
               <Heart size={24} fill="currentColor" className="heartbeat" />
             </motion.span>
-            <p className="eyebrow">Uma carta para você</p>
+            <p className="eyebrow">{natal ? "Uma carta de Natal para você 🎄" : "Uma carta para você"}</p>
             <p id="intro-title" className="font-display mt-4 text-5xl font-light italic leading-none text-ink sm:text-6xl">
               Para meu amor
             </p>

@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, Heart } from "lucide-react";
 import PhotoCarousel from "./PhotoCarousel";
 import { dataInicioTexto } from "../data/site";
+import { natal } from "../data/natal";
 
 const linkPrimario =
   "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-wine px-6 text-sm font-semibold text-paper shadow-[0_10px_24px_-12px_rgb(var(--wine)/0.7)] transition duration-300 ease-suave hover:-translate-y-0.5 hover:bg-rose";
@@ -41,7 +42,7 @@ export default function Hero({ counter, photos, onOpenPhoto, started }) {
 
       <div>
         <motion.p className="eyebrow" {...anim(0.1)}>
-          Feito com muito amor
+          {natal ? "Feliz Natal, meu amor 🎄" : "Feito com muito amor"}
         </motion.p>
         <motion.h1
           id="titulo-principal"

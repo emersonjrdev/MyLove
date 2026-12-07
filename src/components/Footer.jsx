@@ -1,5 +1,6 @@
 import { ArrowUp, Heart } from "lucide-react";
 import Reveal from "./Reveal";
+import { natal } from "../data/natal";
 
 export default function Footer({ days }) {
   return (
@@ -15,7 +16,7 @@ export default function Footer({ days }) {
         </p>
       </Reveal>
       <div className="mx-auto mt-20 flex max-w-6xl flex-col items-center justify-between gap-4 border-t border-wine/10 pt-6 text-xs text-ink-soft sm:flex-row">
-        <p>Feito com muito amor ❤️</p>
+        <p>{natal ? "Feliz Natal e um ano novo cheio de nós dois 🎄❤️" : "Feito com muito amor ❤️"}</p>
         <a href="#inicio" className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-3 transition hover:text-wine">
           Voltar ao início
           <ArrowUp size={14} aria-hidden="true" />
